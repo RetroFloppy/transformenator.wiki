@@ -1,14 +1,16 @@
 # Transformenator
-Transformenation is something that should be possible to do with some rudimentary shell scripting. You should be able to run a binary file through sed or awk and have byte sequences change to different byte sequences.
 
-But you can't. Maybe that's why you're here. Transformenator can help.
+Transformenator is a tool (a set of tools, really) that makes it possible to do some very in-depth conversion of files from one "format" to another.  It turns out that this is really, really useful when faced with files from ancient word processors, for example. They used all kinds of crazy binary annotations within a file (this is before the days of text markup, remember). With Transformenator, it's easy to swap out those binary annotations for HTML or RTF tags that all of a sudden make those ancient files readable again, maybe even with their original formatting and highlighting intact. Many samples come built into Transformenator that can make such file conversions easy.  The list of these samples is available in git at [this link](https://github.com/RetroFloppy/transformenator/tree/master/src/org/transformenator/transforms).
 
-It turns out that this is really, really useful when faced with files from ancient word processors, for example. They used all kinds of crazy binary annotations within a file (this is before the days of text markup, remember). With Transformenator, it's easy to swap out those binary annotations for HTML or RTF tags that all of a sudden make those ancient files readable again, maybe even with their original formatting and highlighting intact. Many samples come built into Transformenator that can make such file conversions easy.
-
-The list of these samples is available in git at [this link](https://github.com/RetroFloppy/transformenator/tree/master/src/org/transformenator/transforms).
+There are some other things Transformenator can do that are along these same lines - extracting individual files from a disk image of some very ancient computers, converting structured records in a file into Comma Separated Values (CSV) for use in a modern spreadsheet, and some other miscellaneous utilities to aid repetitive conversion of lots of related files.
 
 ## Useage
-Invoke the transformenator Java jar file from any command line, ant script, or what have you. A set of rules (comprising a _transform_) are applied to the input file and written to the output file. You can use one of the included sample transforms, and you can write your own as simply as creating a text file.
+All of Transformenator's functions come packaged as a Java Jar file.  There are shell and batch scripts to make invocation easier; but you can always call it from the command line directly:
+```
+java -jar transformenator.jar
+```
+
+The default thing it does is basic file transformation.  A set of rules (comprising a _transform_) are applied to the input file and written to the output file.  You can use one of the included sample transforms, or you can write your own as simply as creating a text file.
 
 For example: `java -jar transformenator.jar `_`transform infile outfile`_
 
@@ -49,6 +51,16 @@ The resulting `outfile` looks like this now in a hex editor:
 ```
 
 Observe that nulls became spaces, and other trailing stuff after the EOF character has been removed.
+
+## Additional Functions
+
+Another basic function Transformenator can do is to make the transform-based conversions across an entire directory of files.  The invocation of that starts to get more esoteric:  
+`java -cp transformenator.jar org.transformenator.TransformDirectory `_`transform in_directory out_directory`_
+
+Where:  
+_`transform`_ is the name of a file containing the set of transformations you want to make  
+_`in_directory`_ is the original directory tree containing files to convert  
+_`out_directory`_ is the destination directory tree to create all resulting files in after making all transformations  
 
 ## Further Reading
 * Actions you can take in your own transform files: [Transform Specification](Transform-Specification)  
