@@ -26,6 +26,11 @@ Creates a Lotus Word Pro macro (lotus2word.lss) to feed to that word processor t
 
 `CreateLwpMacro `_`in_directory out_directory`_
 
+### Dmk2Raw
+Convert DMK disk image file to raw data.  Autodetects DEC RX01 format and halves resulting image.
+
+`Dmk2Raw `_`infile outfile`_
+
 ### DOSImage
 View or update the BIOS Parameter Block (BPB) to older DOS disk images to make them mountable - fixes those pesky "no mountable filesystems" errors, also removes the [Stoned](http://en.wikipedia.org/wiki/Stoned_%28computer_virus%29) and [Michelangelo](https://en.wikipedia.org/wiki/Michelangelo_%28computer_virus%29) viruses from boot blocks.
 
@@ -101,7 +106,7 @@ Extract files from an IBM Office System 6 disk image.
 `ExtractOfficeSystem6Files `_`infile [out_directory]`_
 
 ### ExtractPanasonicFiles
-Extract files from a Panasonic KX-* word processor disk image.
+Extract files from a Panasonic KX word processor disk image.
 
 `ExtractPanasonicFiles `_`infile [out_directory]`_
 
