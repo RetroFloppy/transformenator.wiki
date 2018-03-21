@@ -54,8 +54,10 @@ Observe that nulls became spaces, and other trailing stuff after the EOF charact
 
 ## Additional Functions
 
-Another basic function Transformenator can do is to make the transform-based conversions across an entire directory of files.  The invocation of that starts to get more esoteric:  
-`java -cp transformenator.jar org.transformenator.TransformDirectory `_`transform in_directory out_directory`_
+Another basic function Transformenator can do is to make the transform-based conversions across an entire directory of files without any additional scripting.  The invocation of that starts to get more esoteric:   
+`java -cp transformenator.jar org.transformenator.TransformDirectory `_`transform in_directory out_directory`_  
+There are helper batch files and bash scripts to simplify this invocation:  
+`transformdirectory `_`transform in_directory out_directory`_
 
 Where:  
 _`transform`_ is the name of a file containing the set of transformations you want to make  
