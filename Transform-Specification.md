@@ -5,7 +5,7 @@ The instructions for making the various transformations you want are simply list
 00 = 20
 ```
 
-The left side of the equals sign, hash mark, or percent sign is the byte pattern to search for. To specify it, the following conventions are used:
+The left side of the equals sign, hash mark, or percent sign is the byte pattern to search for in undecorated hexadecimal notation. To specify it, the following conventions are used:
 
 * A byte pattern, given in even numbers of hex digits, with no other decoration; i.e. `0d0a32ea4f`
 * A byte pattern combined with "don't care" values consisting of even numbers of non-hex digits (periods/full stops are preferred but not enforced); i.e. `0d0a....4f`
@@ -31,7 +31,7 @@ b12d30 = "\i0 "
 
  There is a special case for specifying returns and newlines. If you need to translate a byte pattern into something that includes them, you need to escape the backslash. For example:
 ```
-; Justify on
+; Newline production
 7a0a1531 = "\\r\\n"
 ```
 # Specification Elements
@@ -94,13 +94,13 @@ Specifies a suffix to add to the end of the resultant file.  Example:
 tail = "</html>"
 ```
 ### Trim Leading Bytes: `trim_leading`
-Specifies a number of bytes to trim off the beginning of the input file (in hex bytes) before any binary transforms are applied.  Example:
+Specifies a number of bytes to trim off the beginning of the input file (counted in hex bytes) before any binary transforms are applied.  Example:
 ```
 ; Trim the leading 0x400 bytes
 trim_leading = 0400
 ```
 ### Trim Trailing Bytes: `trim_trailing`
-Specifies a number of bytes to trim off the end of the input file (in hex bytes) before any binary transforms are applied. Results are undefined if used in conjunciton with `eof_*` vectors.  Example:
+Specifies a number of bytes to trim off the end of the input file (counted in hex bytes) before any binary transforms are applied. Results are undefined if used in conjunction with `eof_*` vectors.  Example:
 ```
 ; Trim the trailing 0xDF bytes
 trim_trailing = df
