@@ -64,6 +64,8 @@ _`transform`_ is the name of a file containing the set of transformations you wa
 _`in_directory`_ is the original directory tree containing files to convert  
 _`out_directory`_ is the destination directory tree to create all resulting files in after making all transformations  
 
+The other functions that Transformenator can do are outlined on the [Utility Functions](Utility-Functions) page.
+
 ## Further Reading
 * Actions you can take in your own transform files: [Transform Specification](Transform-Specification)  
 * Examples of transform files included with Transformenator: [Internal Transforms](https://github.com/RetroFloppy/transformenator/tree/master/src/org/transformenator/transforms)  
