@@ -12,12 +12,12 @@ java -jar transformenator.jar
 
 The default thing it does is basic file transformation.  A set of rules (comprising a _transform_) are applied to the input file and written to the output file.  You can use one of the included sample transforms, or you can write your own as simply as creating a text file.
 
-For example: `java -jar transformenator.jar `_`transform infile outfile`_
+For example: `java -jar transformenator.jar `_`transform infile out_directory`_
 
-Where:  
-_`transform`_ is the name of a file containing the set of transformations you want to make  
-_`infile`_ is the original file  
-_`outfile`_ is the resulting file after making all transformations  
+Where:
+ - `transform` is the name of a file containing the set of transformations you want to make
+ - `infile` is the original file or directory to act on
+ - `out_directory` is the the directory location of the resulting file(s) after making all transforminations 
 
 ## Example
 Say you have the file below named `infile`, and we might inspect its contents as represented in a typical hex editor:
@@ -40,9 +40,9 @@ Say we want to change the hex zeroes in the middle to spaces, and eliminate anyt
 
 So, we run `infile` through the `transform` file and send the output to a file named `outfile`:
 
-`java -jar transformenator.jar transform infile outfile`
+`java -jar transformenator.jar transform infile out_directory`
 
-The resulting `outfile` looks like this now in a hex editor:
+The resulting `infile` within the `out_directory` looks like this now in a hex editor:
 
 ```
 (Offset) (Hex data)                               (ASCII representation)
@@ -54,15 +54,7 @@ Observe that nulls became spaces, and other trailing stuff after the EOF charact
 
 ## Additional Functions
 
-Another basic function Transformenator can do is to make the transform-based conversions across an entire directory of files without any additional scripting.  The invocation of that starts to get more esoteric:   
-`java -cp transformenator.jar org.transformenator.TransformDirectory `_`transform in_directory out_directory`_  
-There are helper batch files and bash scripts to simplify this invocation:  
-`transformdirectory `_`transform in_directory out_directory`_
-
-Where:  
-_`transform`_ is the name of a file containing the set of transformations you want to make  
-_`in_directory`_ is the original directory tree containing files to convert  
-_`out_directory`_ is the destination directory tree to create all resulting files in after making all transformations  
+Transformenator can make these transform-based conversions across an entire directory of files without any additional scripting.  The specified `infile` can either be a file or a whole directory tree full of files.
 
 The other functions that Transformenator can do are outlined on the [Utility Functions](Utility-Functions) page.
 
