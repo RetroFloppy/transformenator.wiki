@@ -1,14 +1,4 @@
-The `ExtractCSV` utility function takes a file and divides it up into fixed-length records with fixed-length fields that you specify and creates a comma-separated values (CSV) file of them. Data from the original file can be interpreted as ASCII text, as EBCDIC text, or as hexadecimal values.
-
-`ExtractCSV` is invoked either directly or using the `transformutil` batch or shell script.  Examples:
-
-`java -cp transformenator.jar org.transformenator.util.ExtractCSV `_`csv_transform infile outfile.csv`_
-
-Which is equivalent to:
-
-`transformutil ExtractCSV `_`csv_transform infile outfile.csv`_
-
-The sections below discuss the contents of the _`csv_transform`_ file.
+The instructions for taking a file and dividing it up into fixed-length records and creating a comma-separated values (CSV) file out of them are simply listed in a plain text file used as a _`transform`_ in a Transformenator invocation.  Data from the original file can be interpreted as ASCII text, as EBCDIC text, or as hexadecimal values.
 
 ## CSV Overall Layout Keywords
 The keywords in this section define an interpretation of a file as records. Note that only `NEXTREC` is **required**, as it defines the uniform length of each record. The case of the keywords is not significant. All numerical values are given in undecorated hexadecimal.
@@ -73,7 +63,7 @@ When there are both `LAYOUT` and full field (`ORIGIN` and `LENGTH`) specificatio
 When exploring an otherwise unknown disk's files, it is often useful to first dump the entire set of records with a textual representation of the entire thing on one line, then manually inspect those results to ascertain where the field boundaries are based on common patterns in the data. Using the `LAYOUT` keyword here is an easy way to line up the data with positionally-dependent fields visually.
 
 ## Examples
-Below is an example _`csv-transform`_ file that interprets a disk image taken from an IBM System/36 floppy disk that was used for record storage:
+Below is an example _`transform`_ file that interprets a disk image taken from an IBM System/36 floppy disk that was used for record storage:
 
 ```
 ;
