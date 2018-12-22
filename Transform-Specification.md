@@ -130,7 +130,7 @@ Special value signifying the end of file; everything found after that value will
 1a = "{@@<FiLe_EoF>@@}"
 ```
 # Example Transforms
-The Transformenator project comes with many example transforms used to convert various early binary word processor formats to RTF, HTML, or plain ASCII text. You can see the list of available "internal" transforms by invoking the transformenator jar with no parameters, like so:
+The Transformenator project comes with many example transforms used to convert various early binary word processor formats to RTF, HTML, or plain ASCII text.  Some transforms include the ability to extract individual files from disk images at the same time.  You can see the list of available "internal" transforms by invoking the transformenator jar with no parameters, like so:
 ```
 java -jar transformenator.jar
 ```
