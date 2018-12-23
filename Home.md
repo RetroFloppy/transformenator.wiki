@@ -38,7 +38,7 @@ Say we want to change the hex zeroes in the middle to spaces, and eliminate anyt
 1a = "{@@<FiLe_EoF>@@}"
 ```
 
-So, we run `infile` through the `transform` file and send the output to a file named `outfile`:
+So, we run `infile` through the `transform` file and send the output to a file still named `infile` in the directory `out_directory`:
 
 `java -jar transformenator.jar transform infile out_directory`
 
