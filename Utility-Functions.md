@@ -25,11 +25,6 @@ View or update the BIOS Parameter Block (BPB) to older DOS disk images to make t
 
 `DOSImage update `_`infile outfile`_` [force160|180|320|360|360a|1200]`
 
-### Dmk2Raw
-Convert DMK disk image file to raw data.  Autodetects DEC RX01 format and halves the data.
-
-`Dmk2Raw `_`infile outfile`_
-
 ### RevealValdocsEntries
 "Un-hide" the CP/M directory entries of files that have a leading byte of 0x60 in a disk image - typical of Valdocs files on Epson QX-10 TPM-II disk images.
 
