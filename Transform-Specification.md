@@ -105,6 +105,12 @@ Specifies a number of bytes to trim off the end of the input file (counted in he
 ; Trim the trailing 0xDF bytes
 trim_trailing = df
 ```
+### Remove between two delimiters: `remove_between`
+Remove everything between two delimiters specified in hex bytes (including the delimiters themselves).  Once a beginning delimiter is found, everything is consumed until the end delimiter is found - including additional beginning delimiters, so nesting is not supported.  Example:
+```
+; Remove everything between ABC and DEF
+remove_between = 414243,444546
+```
 ### Regular Expression Replacement: `regex`
 Specifies a textual regular expression to run on the output after any and all binary transforms are applied; multiple regex expressions are allowed, one per line; the first character in the string serves as the delimiter.  Example:
 ```
